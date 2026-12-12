@@ -4677,7 +4677,7 @@
             {
                 "role": "Fast Attacker",
                 "movepool": ["Dark Pulse", "Gunk Shot", "Hydro Pump", "Ice Beam", "Protect", "Spikes"],
-                "abilities": ["Battle Bond"],
+                "abilities": ["Battle Bond (Ash-Greninja)"],
                 "teraTypes": ["Dark", "Poison", "Water"]
             }
         ]

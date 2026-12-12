@@ -349,13 +349,17 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 1,
 		num: 4,
 	},
-	battlebond: {
+	// Pokemon Copper: Battle Bond is split in two. "Battle Bond (Ash-Greninja)" is the
+	// Gen 7/8 version that transforms Greninja, "Battle Bond (Gen 9)" is the Scarlet/Violet
+	// version that raises its stats instead.
+	battlebondashgreninja: {
 		onSourceAfterFaint(length, target, source, effect) {
 			if (source.bondTriggered) return;
 			if (effect?.effectType !== 'Move') return;
 			if (source.species.id === 'greninjabond' && source.hp && !source.transformed && source.side.foePokemonLeft()) {
-				this.boost({ atk: 1, spa: 1, spe: 1 }, source, source, this.effect);
-				this.add('-activate', source, 'ability: Battle Bond');
+				this.add('-activate', source, 'ability: Battle Bond (Ash-Greninja)');
+				source.formeChange('Greninja-Ash', this.effect, true);
+				source.formeRegression = true;
 				source.bondTriggered = true;
 			}
 		},
@@ -367,9 +371,24 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
-		name: "Battle Bond",
+		name: "Battle Bond (Ash-Greninja)",
+		rating: 4,
+		num: -115,
+	},
+	battlebondgen9: {
+		onSourceAfterFaint(length, target, source, effect) {
+			if (source.bondTriggered) return;
+			if (effect?.effectType !== 'Move') return;
+			if (source.species.id === 'greninjabond' && source.hp && !source.transformed && source.side.foePokemonLeft()) {
+				this.boost({ atk: 1, spa: 1, spe: 1 }, source, source, this.effect);
+				this.add('-activate', source, 'ability: Battle Bond (Gen 9)');
+				source.bondTriggered = true;
+			}
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
+		name: "Battle Bond (Gen 9)",
 		rating: 3.5,
-		num: 210,
+		num: -116,
 	},
 	beadsofruin: {
 		onStart(pokemon) {
@@ -1302,9 +1321,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				return null;
 			}
 		},
-		onEnd(pokemon) {
-			pokemon.removeVolatile('flashfire');
-		},
+		// Pokemon Copper (Champions): the Fire Boost status stays even if the ability changes
+		// (e.g. through Mega Evolution), so it isn't removed when the ability ends.
 		condition: {
 			noCopy: true, // doesn't get copied by Baton Pass
 			onStart(target) {
@@ -1312,14 +1330,14 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			},
 			onModifyAtkPriority: 5,
 			onModifyAtk(atk, attacker, defender, move) {
-				if (move.type === 'Fire' && attacker.hasAbility('flashfire')) {
+				if (move.type === 'Fire') {
 					this.debug('Flash Fire boost');
 					return this.chainModify(1.5);
 				}
 			},
 			onModifySpAPriority: 5,
 			onModifySpA(atk, attacker, defender, move) {
-				if (move.type === 'Fire' && attacker.hasAbility('flashfire')) {
+				if (move.type === 'Fire') {
 					this.debug('Flash Fire boost');
 					return this.chainModify(1.5);
 				}
@@ -1773,7 +1791,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidualSubOrder: 3,
 		onResidual(pokemon) {
 			for (const allyActive of pokemon.adjacentAllies()) {
-				if (allyActive.status && this.randomChance(3, 10)) {
+				if (allyActive.status && this.randomChance(1, 2)) { // Pokemon Copper (Champions): 50%
 					this.add('-activate', pokemon, 'ability: Healer');
 					allyActive.cureStatus();
 				}
@@ -3338,7 +3356,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidualOrder: 29,
 		onResidual(pokemon) {
 			if (pokemon.baseSpecies.baseSpecies !== 'Zygarde' || pokemon.transformed || !pokemon.hp) return;
-			if (pokemon.species.id === 'zygardecomplete' || pokemon.hp > pokemon.maxhp / 2) return;
+			// Pokemon Copper: Mega Zygarde has this Ability too, but doesn't change forme
+			if (['zygardecomplete', 'zygardemega'].includes(pokemon.species.id) || pokemon.hp > pokemon.maxhp / 2) return;
 			this.add('-activate', pokemon, 'ability: Power Construct');
 			pokemon.formeChange('Zygarde-Complete', this.effect, true);
 			pokemon.canMegaEvo = pokemon.canMegaEvo === false ? false : this.actions.canMegaEvo(pokemon);
@@ -3900,6 +3919,15 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 24,
 	},
 	runaway: {
+		// Pokemon Copper (Champions): can switch out even when trapped, like Shed Shell
+		onTrapPokemonPriority: -10,
+		onTrapPokemon(pokemon) {
+			pokemon.trapped = false;
+		},
+		onMaybeTrapPokemonPriority: -10,
+		onMaybeTrapPokemon(pokemon) {
+			pokemon.maybeTrapped = false;
+		},
 		flags: {},
 		name: "Run Away",
 		rating: 0,
@@ -4458,6 +4486,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifyMove(move) {
 			// most of the implementation is in Battle#getTarget
 			move.tracksTarget = move.target !== 'scripted';
+			// Pokemon Copper (Champions): also ignores the target's Substitute
+			move.flags['bypasssub'] = 1;
 		},
 		flags: {},
 		name: "Stalwart",
@@ -5032,7 +5062,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
 			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
-				return this.chainModify(1.5);
+				return this.chainModify(2); // Pokemon Copper / Champions: was 1.5
 			}
 		},
 		flags: {},
@@ -5227,9 +5257,14 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 127,
 	},
 	unseenfist: {
-		onModifyMove(move) {
-			if (move.flags['contact']) delete move.flags['protect'];
+		// Pokemon Copper (Champions): contact moves hit through protection for 1/4 damage
+		onHitProtect(source, target, move) {
+			if (move.flags['contact']) {
+				target.getMoveHitData(move).bypassProtect = this.effect;
+				return false;
+			}
 		},
+		// damage reduction handled in BattleActions#modifyDamage
 		flags: {},
 		name: "Unseen Fist",
 		rating: 2,
@@ -5824,7 +5859,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onSourceAfterFaint(length, target, source, effect) {
 			if (effect && effect.effectType === 'Move') {
 				const bestStat = source.getBestStat(true, true);
-				this.boost({ [bestStat]: length }, source);
+				this.boost({ [bestStat]: 1 }, source); // Pokemon Copper (Champions): always +1
 			}
 		},
 		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
@@ -5863,5 +5898,47 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		name: "Aura Guard",
 		rating: 3.5,
 		num: -112,
+	},
+	poisonlock: {
+		onFoeTrapPokemon(pokemon) {
+			if (['psn', 'tox'].includes(pokemon.status) && pokemon.isAdjacent(this.effectState.target)) {
+				pokemon.tryTrap(true);
+			}
+		},
+		onFoeMaybeTrapPokemon(pokemon, source) {
+			if (!source) source = this.effectState.target;
+			if (!source || !pokemon.isAdjacent(source)) return;
+			if (['psn', 'tox'].includes(pokemon.status)) {
+				pokemon.maybeTrapped = true;
+			}
+		},
+		flags: {},
+		name: "Poison Lock",
+		rating: 3,
+		num: -113,
+	},
+	terraform: {
+		onModifyAtkPriority: 5,
+		onModifyAtk(atk, pokemon, target, move) {
+			// Only boosts the user's own Attack stat, so not Body Press or Foul Play
+			if (move.overrideOffensiveStat || move.overrideOffensivePokemon === 'target') return;
+			if (this.field.terrain || this.field.isWeather('sandstorm')) {
+				return this.chainModify([5325, 4096]);
+			}
+		},
+		flags: {},
+		name: "Terraform",
+		rating: 3,
+		num: -114,
+		// Grassy Terrain not weakening its moves is implemented in the grassyterrain condition in moves.ts
+	},
+	specialorder: {
+		onStart(pokemon) {
+			this.boost({ spa: 1 }, pokemon);
+		},
+		flags: {},
+		name: "Special Order",
+		rating: 4,
+		num: -117,
 	},
 };

@@ -143,16 +143,20 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		name: "Battle Armor",
 		shortDesc: "This Pokemon cannot be struck by a critical hit.",
 	},
-	battlebond: {
-		name: "Battle Bond",
-		desc: "If this Pokemon is a Greninja, its Attack, Special Attack, and Speed are raised by 1 stage if it attacks and knocks out another Pokemon. This effect can only happen once per battle.",
-		shortDesc: "After KOing a Pokemon: raises Attack, Sp. Atk, Speed by 1 stage. Once per battle.",
-		gen8: {
-			desc: "If this Pokemon is a Greninja, it transforms into Ash-Greninja if it attacks and knocks out another Pokemon. If this Pokemon is an Ash-Greninja, its Water Shuriken has 20 power and always hits three times.",
-			shortDesc: "After KOing a Pokemon: becomes Ash-Greninja, Water Shuriken: 20 power, hits 3x.",
-		},
+	battlebondashgreninja: {
+		name: "Battle Bond (Ash-Greninja)",
+		desc: "If this Pokemon is a Greninja, it transforms into Ash-Greninja if it attacks and knocks out another Pokemon. If this Pokemon is an Ash-Greninja, its Water Shuriken has 20 power and always hits three times. This effect can only happen once per battle.",
+		shortDesc: "After KOing a Pokemon: becomes Ash-Greninja, Water Shuriken: 20 power, hits 3x.",
+
 		activate: "  [POKEMON] became fully charged due to its bond with its Trainer!",
 		transform: "[POKEMON] became Ash-Greninja!",
+	},
+	battlebondgen9: {
+		name: "Battle Bond (Gen 9)",
+		desc: "If this Pokemon is a Greninja, its Attack, Special Attack, and Speed are raised by 1 stage if it attacks and knocks out another Pokemon. This effect can only happen once per battle.",
+		shortDesc: "After KOing a Pokemon: raises Attack, Sp. Atk, Speed by 1 stage. Once per battle.",
+
+		activate: "  [POKEMON] became fully charged due to its bond with its Trainer!",
 	},
 	beadsofruin: {
 		name: "Beads of Ruin",
@@ -495,7 +499,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	flashfire: {
 		name: "Flash Fire",
-		desc: "This Pokemon is immune to Fire-type moves. The first time it is hit by a Fire-type move, its offensive stat is multiplied by 1.5 while using a Fire-type attack as long as it remains active and has this Ability. If this Pokemon is frozen, it cannot be defrosted by Fire-type attacks.",
+		desc: "This Pokemon is immune to Fire-type moves. The first time it is hit by a Fire-type move, its offensive stat is multiplied by 1.5 while using a Fire-type attack as long as it remains active, even if it loses this Ability, such as by Mega Evolving. If this Pokemon is frozen, it cannot be defrosted by Fire-type attacks.",
 		shortDesc: "This Pokemon's Fire attacks do 1.5x damage if hit by one Fire move; Fire immunity.",
 		gen4: {
 			desc: "This Pokemon is immune to Fire-type moves, as long as it is not frozen. The first time it is hit by a Fire-type move, damage from its Fire-type attacks will be multiplied by 1.5 as long as it remains active and has this Ability.",
@@ -645,8 +649,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	healer: {
 		name: "Healer",
-		desc: "30% chance this Pokemon's ally has its non-volatile status condition cured at the end of each turn.",
-		shortDesc: "30% chance this Pokemon's ally has its status cured at the end of each turn.",
+		desc: "50% chance this Pokemon's ally has its non-volatile status condition cured at the end of each turn.",
+		shortDesc: "50% chance this Pokemon's ally has its status cured at the end of each turn.",
 		champions: {
 			desc: "50% chance this Pokemon's ally has its non-volatile status condition cured at the end of each turn.",
 			shortDesc: "50% chance this Pokemon's ally has its status cured at the end of each turn.",
@@ -1528,7 +1532,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	runaway: {
 		name: "Run Away",
-		shortDesc: "No competitive use.",
+		desc: "This Pokemon can switch out even when trapped by another Pokemon, or by Ingrain.",
+		shortDesc: "This Pokemon can switch out even when trapped.",
 	},
 	sandforce: {
 		name: "Sand Force",
@@ -1786,7 +1791,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	stalwart: {
 		name: "Stalwart",
-		shortDesc: "This Pokemon's moves cannot be redirected to a different target by any effect.",
+		desc: "This Pokemon's moves cannot be redirected to a different target by any effect, and they ignore the target's substitute.",
+		shortDesc: "This Pokemon's moves can't be redirected and ignore substitutes.",
 	},
 	stamina: {
 		name: "Stamina",
@@ -2061,8 +2067,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	toxicboost: {
 		name: "Toxic Boost",
-		desc: "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 1.5.",
-		shortDesc: "While this Pokemon is poisoned, its physical attacks have 1.5x power.",
+		desc: "While this Pokemon is poisoned, the power of its physical attacks is doubled.",
+		shortDesc: "While this Pokemon is poisoned, its physical attacks have 2x power.",
 	},
 	toxicchain: {
 		name: "Toxic Chain",
@@ -2159,7 +2165,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	unseenfist: {
 		name: "Unseen Fist",
-		shortDesc: "This Pokemon's contact moves ignore the target's protection, except Max Guard.",
+		shortDesc: "This Pokemon's contact moves ignore a target's protection and deal 1/4 the usual damage.",
 		champions: {
 			shortDesc: "This Pokemon's contact moves ignore a target's protection and deal 1/4 the usual damage.",
 		},
@@ -2369,5 +2375,17 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	auraguard: {
 		name: "Aura Guard",
 		shortDesc: "This Pokemon takes 1/2 damage from contact moves.",
+	},
+	poisonlock: {
+		name: "Poison Lock",
+		shortDesc: "Prevents poisoned foes from choosing to switch out.",
+	},
+	terraform: {
+		name: "Terraform",
+		shortDesc: "Boosts Attack when a terrain or sandstorm is active.",
+	},
+	specialorder: {
+		name: "Special Order",
+		shortDesc: "On switch-in, this Pokemon's Special Attack is raised by 1 stage.",
 	},
 };

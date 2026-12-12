@@ -70,14 +70,16 @@ describe('Knock Off', () => {
 		assert.equal(battle.p2.active[0].item, '');
 	});
 
-	it('should not remove items if the user faints mid-move', () => {
+	// Pokemon Copper (Champions): Knock Off still removes the item if the user faints mid-move
+	it('should still remove items if the user faints mid-move', () => {
 		battle = common.createBattle([[
 			{ species: "Shedinja", ability: 'wonderguard', moves: ['knockoff'] },
 		], [
 			{ species: "Ferrothorn", ability: 'ironbarbs', item: 'rockyhelmet', moves: ['curse'] },
 		]]);
 		battle.makeChoices('move knockoff', 'move curse');
-		assert.equal(battle.p2.active[0].item, 'rockyhelmet');
+		assert(battle.p1.active[0].fainted);
+		assert.equal(battle.p2.active[0].item, '');
 	});
 });
 

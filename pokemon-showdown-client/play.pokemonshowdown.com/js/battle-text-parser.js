@@ -533,7 +533,7 @@ var id='';
 var templateName='transform';
 if(cmd!=='-transform'){
 switch(newSpeciesId){
-case'greninjaash':id='battlebond';break;
+case'greninjaash':id='battlebondashgreninja';break;
 case'mimikyubusted':id='disguise';break;
 case'zygardecomplete':id='powerconstruct';break;
 case'necrozmaultra':id='ultranecroziumz';break;

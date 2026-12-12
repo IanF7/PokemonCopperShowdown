@@ -4,6 +4,30 @@ require('child_process').execSync('node "' + __dirname + '/../build"');
 const path = require('path');
 const fs = require('fs');
 
+// Pokemon Copper: config/formats.ts only lists Copper's own formats, but the sim
+// tests create battles in upstream formats like "[Gen 9] Custom Game". For test
+// runs only, add the upstream format list (test/upstream-formats.ts) to the end of
+// the loaded format list, skipping any format Copper already defines.
+{
+	const esbuild = require('esbuild');
+	const Module = require('module');
+	const copperFormats = require('../dist/config/formats').Formats;
+	// Compile as if it lived in dist/config, so its "../sim/..." requires resolve.
+	const filename = path.resolve(__dirname, '../dist/config/upstream-formats.js');
+	const source = fs.readFileSync(path.resolve(__dirname, 'upstream-formats.ts'), 'utf8');
+	const { code } = esbuild.transformSync(source, { loader: 'ts', format: 'cjs' });
+	const upstream = new Module(filename, module);
+	upstream.filename = filename;
+	upstream.paths = Module._nodeModulePaths(path.dirname(filename));
+	upstream._compile(code, filename);
+	const toId = name => `${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '');
+	const copperIds = new Set(copperFormats.filter(f => f.name).map(f => toId(f.name)));
+	for (const format of upstream.exports.Formats) {
+		if (format.name && copperIds.has(toId(format.name))) continue;
+		copperFormats.push(format);
+	}
+}
+
 const noop = () => {};
 
 // Load and override configuration before starting the server

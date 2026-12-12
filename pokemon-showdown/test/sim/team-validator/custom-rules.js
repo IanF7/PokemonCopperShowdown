@@ -30,12 +30,12 @@ describe("Custom Rules", () => {
 		assert.false.legalTeam(team, 'gen7anythinggoes@@@-Pikachu');
 
 		team = [
-			{ species: 'greninjaash', ability: 'battlebond', moves: ['surf'], evs: { hp: 1 } },
+			{ species: 'greninjaash', ability: 'battlebondashgreninja', moves: ['surf'], evs: { hp: 1 } },
 		];
 		assert.false.legalTeam(team, 'gen7anythinggoes@@@-Greninja-Bond');
 
 		team = [
-			{ species: 'greninjabond', ability: 'battlebond', moves: ['surf'], evs: { hp: 1 } },
+			{ species: 'greninjabond', ability: 'battlebondashgreninja', moves: ['surf'], evs: { hp: 1 } },
 		];
 		assert.legalTeam(team, 'gen7anythinggoes@@@!Obtainable Formes,-Greninja-Ash');
 	});

@@ -64,7 +64,7 @@ describe(`Fainted forme regression`, () => {
 
 	it(`should revert Greninja-Ash and not allow it to transform again`, () => {
 		battle = common.gen(7).createBattle([[
-			{ species: 'greninjabond', ability: 'battlebond', moves: ['surf', 'memento'] },
+			{ species: 'greninjabond', ability: 'battlebondashgreninja', moves: ['surf', 'memento'] },
 			{ species: 'pawmot', moves: ['revivalblessing'] },
 		], [
 			{ species: 'mareep', level: 5, ability: 'static', moves: ['sleeptalk'] },

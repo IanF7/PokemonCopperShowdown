@@ -1,4 +1,27 @@
 {
+	"kachinyo": {
+		"level": 78,
+		"sets": [
+			{
+				"role": "Setup Sweeper",
+				"movepool": [
+					"Aura Sphere",
+					"Downpour",
+					"Ice Beam",
+					"Nasty Plot",
+					"Psychic"
+				],
+				"abilities": [
+					"Drizzle"
+				],
+				"teraTypes": [
+					"Water",
+					"Psychic"
+				]
+			}
+		],
+		"generated": true
+	},
 	"pyrotic": {
 		"level": 78,
 		"sets": [
@@ -494,8 +517,8 @@
 					"Toxic Spikes"
 				],
 				"abilities": [
-					"Poison Point",
-					"Guts"
+					"Poison Lock",
+					"Poison Point"
 				],
 				"teraTypes": [
 					"Dragon",
@@ -1648,13 +1671,14 @@
 		"level": 83,
 		"sets": [
 			{
-				"role": "Setup Sweeper",
+				"role": "Fast Attacker",
 				"movepool": [
-					"Agility",
+					"Blazing Sprint",
 					"Dazzling Gleam",
-					"Fire Blast",
+					"Grass Knot",
+					"Power Gem",
 					"Scorching Sands",
-					"Taunt"
+					"Will-O-Wisp"
 				],
 				"abilities": [
 					"Blaze",
@@ -1664,13 +1688,7 @@
 					"Fire",
 					"Fairy"
 				]
-			}
-		],
-		"generated": true
-	},
-	"aurocyxmega": {
-		"level": 76,
-		"sets": [
+			},
 			{
 				"role": "Setup Sweeper",
 				"movepool": [
@@ -1689,8 +1707,49 @@
 					"Fairy"
 				]
 			}
-		],
-		"generated": true
+		]
+	},
+	"aurocyxmega": {
+		"level": 76,
+		"sets": [
+			{
+				"role": "Fast Attacker",
+				"movepool": [
+					"Blazing Sprint",
+					"Dazzling Gleam",
+					"Grass Knot",
+					"Power Gem",
+					"Scorching Sands",
+					"Will-O-Wisp"
+				],
+				"abilities": [
+					"Blaze",
+					"Flash Fire"
+				],
+				"teraTypes": [
+					"Fire",
+					"Fairy"
+				]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": [
+					"Agility",
+					"Dazzling Gleam",
+					"Fire Blast",
+					"Scorching Sands",
+					"Taunt"
+				],
+				"abilities": [
+					"Blaze",
+					"Flash Fire"
+				],
+				"teraTypes": [
+					"Fire",
+					"Fairy"
+				]
+			}
+		]
 	},
 	"latremor": {
 		"level": 83,
@@ -17635,7 +17694,7 @@
 					"Ice Beam"
 				],
 				"abilities": [
-					"Battle Bond"
+					"Battle Bond (Ash-Greninja)"
 				],
 				"teraTypes": [
 					"Poison",

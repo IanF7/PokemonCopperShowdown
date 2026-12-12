@@ -1433,7 +1433,7 @@
 				"species": "Greninja-Bond",
 				"gender": "M",
 				"item": ["Choice Specs"],
-				"ability": ["Battle Bond"],
+				"ability": ["Battle Bond (Ash-Greninja)"],
 				"evs": {"def": 4, "spa": 252, "spe": 252},
 				"nature": "Timid",
 				"moves": [["Hydro Pump", "Surf"], ["Dark Pulse"], ["Water Shuriken"], ["Spikes"]]
@@ -1441,7 +1441,7 @@
 				"species": "Greninja-Bond",
 				"gender": "M",
 				"item": ["Waterium Z"],
-				"ability": ["Battle Bond"],
+				"ability": ["Battle Bond (Ash-Greninja)"],
 				"evs": {"def": 4, "spa": 252, "spe": 252},
 				"nature": "Timid",
 				"moves": [["Hydro Pump"], ["Dark Pulse"], ["Water Shuriken"], ["Spikes"]]

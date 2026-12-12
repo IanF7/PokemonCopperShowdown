@@ -43,7 +43,8 @@ describe('Flash Fire', () => {
 		assert.hurts(battle.p1.active[0], () => battle.makeChoices('move incinerate', 'move firepunch'));
 	});
 
-	it(`should lose the Flash Fire boost if its ability is changed`, () => {
+	// Pokemon Copper (Champions): the Fire Boost status stays even if the ability changes
+	it(`should keep the Flash Fire boost if its ability is changed`, () => {
 		battle = common.createBattle([[
 			{ species: 'Heatran', ability: 'flashfire', moves: ['sleeptalk', 'incinerate'] },
 		], [
@@ -53,7 +54,22 @@ describe('Flash Fire', () => {
 		battle.makeChoices('move incinerate', 'move worryseed');
 		const talonflame = battle.p2.active[0];
 		const damage = talonflame.maxhp - talonflame.hp;
-		assert.bounded(damage, [54, 65]);
+		assert.bounded(damage, [82, 97]); // boosted (unboosted is 54-65)
+	});
+
+	it(`should keep the Flash Fire boost after Mega Evolving`, () => {
+		battle = common.createBattle([[
+			{ species: 'Houndoom', ability: 'flashfire', item: 'houndoominite', moves: ['sleeptalk', 'flamethrower'] },
+		], [
+			{ species: 'Talonflame', ability: 'shellarmor', moves: ['flamethrower', 'sleeptalk'] },
+		]]);
+		battle.makeChoices('move sleeptalk', 'move flamethrower');
+		const houndoom = battle.p1.active[0];
+		assert(houndoom.volatiles['flashfire']);
+		battle.makeChoices('move sleeptalk mega', 'move sleeptalk');
+		assert.equal(houndoom.species.name, 'Houndoom-Mega');
+		assert.equal(houndoom.ability, 'solarpower');
+		assert(houndoom.volatiles['flashfire']);
 	});
 });
 

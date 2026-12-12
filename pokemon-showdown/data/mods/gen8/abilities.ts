@@ -101,20 +101,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		inherit: true,
 		rating: 1,
 	},
-	battlebond: {
+	// Pokemon Copper: Battle Bond is split in two; the base Ash-Greninja version already
+	// transforms the way Gen 7/8 did.
+	battlebondashgreninja: {
 		inherit: true,
-		onSourceAfterFaint(length, target, source, effect) {
-			if (source.bondTriggered) return;
-			if (effect?.effectType !== 'Move') {
-				return;
-			}
-			if (source.species.id === 'greninjabond' && source.hp && !source.transformed && source.side.foePokemonLeft()) {
-				this.add('-activate', source, 'ability: Battle Bond');
-				source.formeChange('Greninja-Ash', this.effect, true);
-				source.formeRegression = true;
-				source.bondTriggered = true;
-			}
-		},
 		isNonstandard: null,
 		rating: 4,
 	},

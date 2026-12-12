@@ -12,7 +12,9 @@ describe('Burn Up', () => {
 
 	it('should not thaw the user if it is not a Fire type', () => {
 		battle = common.createBattle({
-			seed: [0, 0, 0, 0],
+			// Pokemon Copper (Champions): freeze has a 25% thaw chance each turn, so use a
+			// seed where Moltres doesn't thaw by chance on the second turn
+			seed: [1, 1, 1, 1],
 			customRules: 'guaranteedsecondarymod',
 		}, [[
 			{ species: 'Moltres', moves: ['burnup'] },

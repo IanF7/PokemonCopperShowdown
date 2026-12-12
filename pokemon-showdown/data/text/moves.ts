@@ -1395,8 +1395,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	direclaw: {
 		name: "Dire Claw",
-		desc: "Has a 50% chance to cause the target to either fall asleep, become poisoned, or become paralyzed.",
-		shortDesc: "50% chance to sleep, poison, or paralyze target.",
+		desc: "Has a 30% chance to cause the target to either fall asleep, become poisoned, or become paralyzed.",
+		shortDesc: "30% chance to sleep, poison, or paralyze target.",
 		champions: {
 			desc: "Has a 30% chance to cause the target to either fall asleep, become poisoned, or become paralyzed.",
 			shortDesc: "30% chance to sleep, poison, or paralyze target.",
@@ -1943,7 +1943,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	fakeout: {
 		name: "Fake Out",
-		desc: "Has a 100% chance to make the target flinch. Fails unless it is the user's first turn on the field.",
+		desc: "Has a 100% chance to make the target flinch. This move cannot be selected unless it is the user's first turn on the field.",
 		shortDesc: "Hits first. First turn out only. 100% flinch chance.",
 		champions: {
 			desc: "Has a 100% chance to make the target flinch. This move cannot be selected unless it is the user's first turn on the field.",
@@ -2091,7 +2091,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	firstimpression: {
 		name: "First Impression",
-		desc: "Fails unless it is the user's first turn on the field.",
+		desc: "This move cannot be selected unless it is the user's first turn on the field.",
 		shortDesc: "Nearly always goes first. First turn out only.",
 		champions: {
 			desc: "This move cannot be selected unless it is the user's first turn on the field.",
@@ -2329,8 +2329,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	freezedry: {
 		name: "Freeze-Dry",
-		desc: "Has a 10% chance to freeze the target. This move's type effectiveness against Water is changed to be super effective no matter what this move's type is.",
-		shortDesc: "10% chance to freeze. Super effective on Water.",
+		desc: "This move's type effectiveness against Water is changed to be super effective no matter what this move's type is.",
+		shortDesc: "Super effective on Water.",
 		champions: {
 			desc: "This move's type effectiveness against Water is changed to be super effective no matter what this move's type is.",
 			shortDesc: "Super effective on Water.",
@@ -3423,8 +3423,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	ironhead: {
 		name: "Iron Head",
-		desc: "Has a 30% chance to make the target flinch.",
-		shortDesc: "30% chance to make the target flinch.",
+		desc: "Has a 20% chance to make the target flinch.",
+		shortDesc: "20% chance to make the target flinch.",
 		champions: {
 			desc: "Has a 20% chance to make the target flinch.",
 			shortDesc: "20% chance to make the target flinch.",
@@ -3853,8 +3853,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	makeitrain: {
 		name: "Make It Rain",
-		desc: "Lowers the user's Special Attack by 1 stage.",
-		shortDesc: "Lowers the user's Sp. Atk by 1. Hits foe(s).",
+		desc: "Lowers the user's Special Attack by 2 stages.",
+		shortDesc: "Lowers the user's Sp. Atk by 2. Hits foe(s).",
 
 		activate: "#payday",
 	},
@@ -4136,8 +4136,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	milkdrink: {
 		name: "Milk Drink",
-		desc: "The user restores 1/2 of its maximum HP, rounded half up.",
-		shortDesc: "Heals the user by 50% of its max HP.",
+		desc: "The user or an adjacent ally restores 1/2 of its maximum HP, rounded half up. This move ignores the target's protection.",
+		shortDesc: "Heals the user or an ally by 50% of its max HP.",
 		gen4: {
 			desc: "The user restores 1/2 of its maximum HP, rounded down.",
 		},
@@ -4308,8 +4308,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	moonblast: {
 		name: "Moonblast",
-		desc: "Has a 30% chance to lower the target's Special Attack by 1 stage.",
-		shortDesc: "30% chance to lower the target's Sp. Atk by 1.",
+		desc: "Has a 10% chance to lower the target's Special Attack by 1 stage.",
+		shortDesc: "10% chance to lower the target's Sp. Atk by 1.",
 		champions: {
 			desc: "Has a 10% chance to lower the target's Special Attack by 1 stage.",
 			shortDesc: "10% chance to lower the target's Sp. Atk by 1.",
@@ -5116,8 +5116,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	ragefist: {
 		name: "Rage Fist",
-		desc: "Power is equal to 50+(X*50), where X is the total number of times the user has been hit by a damaging attack during the battle, even if the user did not lose HP from the attack. X cannot be greater than 6 and does not reset upon switching out or fainting. Each hit of a multi-hit attack is counted, but confusion damage is not counted.",
-		shortDesc: "+50 power for each time user was hit. Max 6 hits.",
+		desc: "Power is equal to 50+(X*50), where X is the total number of times the user has been hit by a damaging attack since it last switched in, even if the user did not lose HP from the attack. X cannot be greater than 6 and resets to 0 when the user switches out. Each hit of a multi-hit attack is counted, but confusion damage is not counted.",
+		shortDesc: "+50 power for each time user was hit since switching in. Max 6.",
 	},
 	ragepowder: {
 		name: "Rage Powder",
@@ -5386,8 +5386,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	rockslide: {
 		name: "Rock Slide",
-		desc: "Has a 30% chance to make the target flinch.",
-		shortDesc: "30% chance to make the foe(s) flinch.",
+		desc: "Has a 20% chance to make the target flinch.",
+		shortDesc: "20% chance to make the foe(s) flinch.",
 		gen1: {
 			desc: "No additional effect.",
 			shortDesc: "No additional effect.",
@@ -5511,8 +5511,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	saltcure: {
 		name: "Salt Cure",
-		desc: "Causes damage to the target equal to 1/8 of its maximum HP (1/4 if the target is Steel or Water type), rounded down, at the end of each turn during effect. This effect ends when the target is no longer active.",
-		shortDesc: "Deals 1/8 max HP each turn; 1/4 on Steel, Water.",
+		desc: "Causes damage to the target equal to 1/16 of its maximum HP (1/8 if the target is Steel or Water type), rounded down, at the end of each turn during effect. This effect ends when the target is no longer active.",
+		shortDesc: "Deals 1/16 max HP each turn; 1/8 on Steel, Water.",
 		champions: {
 			desc: "Causes damage to the target equal to 1/16 of its maximum HP (1/8 if the target is Steel or Water type), rounded down, at the end of each turn during effect. This effect ends when the target is no longer active.",
 			shortDesc: "Deals 1/16 max HP each turn; 1/8 on Steel, Water.",
@@ -7092,8 +7092,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	toxicthread: {
 		name: "Toxic Thread",
-		desc: "Lowers the target's Speed by 1 stage and poisons it.",
-		shortDesc: "Lowers the target's Speed by 1 and poisons it.",
+		desc: "Lowers the target's Speed by 2 stages and poisons it.",
+		shortDesc: "Lowers the target's Speed by 2 and poisons it.",
 		champions: {
 			desc: "Lowers the target's Speed by 2 stages and poisons it.",
 			shortDesc: "Lowers the target's Speed by 2 and poisons it.",
@@ -7732,7 +7732,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	blazingsprint: {
 		name: "Blazing Sprint",
-		shortDesc: "100% chance to raise the user's Speed by 1.",
+		shortDesc: "Damages target based on Defense. Raises user's Speed by 1.",
 	},
 	hydrosmash: {
 		name: "Hydro Smash",
@@ -7837,5 +7837,10 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	dancingflames: {
 		name: "Dancing Flames",
 		shortDesc: "50% chance to confuse the target.",
+	},
+	downpour: {
+		name: "Downpour",
+		desc: "Power doubles if the target is in rain, and the target's Speed is lowered by 1 stage if it is in rain.",
+		shortDesc: "Rain: 2x power and lowers the foes' Speed by 1.",
 	},
 };

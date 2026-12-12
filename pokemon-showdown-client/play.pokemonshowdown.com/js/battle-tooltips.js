@@ -2337,9 +2337,10 @@ value.modify(2,'Terrain Pulse boost');
 }
 }
 if(
-move.id==='watershuriken'&&pokemon.getSpeciesForme()==='Greninja-Ash'&&pokemon.ability==='Battle Bond')
+move.id==='watershuriken'&&pokemon.getSpeciesForme()==='Greninja-Ash'&&
+pokemon.ability==='Battle Bond (Ash-Greninja)')
 {
-value.set(20,'Battle Bond');
+value.set(20,'Battle Bond (Ash-Greninja)');
 }
 
 if(move.id==='electroball'&&target){

@@ -115,6 +115,8 @@ export class BattleActions {
 			}
 			if (newMove) pokemon.lastMove = newMove;
 			oldActive.clearVolatile();
+			// Pokemon Copper (Champions): Rage Fist's hit counter resets on switch-out
+			oldActive.timesAttacked = 0;
 		}
 		if (oldActive) {
 			oldActive.isActive = false;
@@ -1141,7 +1143,8 @@ export class BattleActions {
 			if (this.battle.gen >= 5) {
 				this.battle.runEvent('DamagingHit', damagedTargets, pokemon, move, damagedDamage);
 			}
-			if (moveData.onAfterHit && pokemon.hp) {
+			// Pokemon Copper (Champions): Knock Off still removes the item if the user faints
+			if (moveData.onAfterHit && (pokemon.hp || move.id === 'knockoff')) {
 				for (const t of damagedTargets) {
 					this.battle.singleEvent('AfterHit', moveData, {}, t, pokemon, move);
 				}
@@ -1882,6 +1885,8 @@ export class BattleActions {
 			return altForme.name;
 		}
 		if (!item.megaStone) return null;
+		// Pokemon Copper: only the Gen 9 Battle Bond Greninja can Mega Evolve, not the Ash-Greninja one
+		if (species.id === 'greninjabond' && pokemon.ability === 'battlebondashgreninja') return null;
 		// TODO confirm with generation shift
 		let megaEvolution = item.megaStone[species.name];
 		if (megaEvolution && this.dex.species.get(megaEvolution).gen >= 9) return megaEvolution;
@@ -1904,6 +1909,24 @@ export class BattleActions {
 		if (!speciesid) return false;
 
 		pokemon.formeChange(speciesid, pokemon.getItem(), true);
+
+		// Pokemon Copper: Zygarde's Core Enforcer becomes Nihil Light when it Mega Evolves
+		if (pokemon.species.id === 'zygardemega') {
+			const nihilLight = this.dex.moves.get('nihillight');
+			for (const moveSlot of new Set([...pokemon.baseMoveSlots, ...pokemon.moveSlots])) {
+				if (moveSlot.id !== 'coreenforcer') continue;
+				moveSlot.move = nihilLight.name;
+				moveSlot.id = nihilLight.id;
+				moveSlot.target = nihilLight.target;
+			}
+			if (pokemon.volatiles['encore']?.move === 'coreenforcer') pokemon.removeVolatile('encore');
+			const action = this.battle.queue.willMove(pokemon);
+			if (action?.choice === 'move' && action.move.id === 'coreenforcer') {
+				action.move = this.dex.getActiveMove(nihilLight.id);
+				action.moveid = nihilLight.id;
+				this.battle.add('-message', `${pokemon.name}'s Core Enforcer transformed into Nihil Light!`);
+			}
+		}
 
 		// Limit one mega evolution
 		const wasMega = pokemon.canMegaEvo;

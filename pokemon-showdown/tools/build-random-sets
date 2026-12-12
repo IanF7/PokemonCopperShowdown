@@ -213,6 +213,12 @@ const HAND_SETS = {
 		role: 'Bulky Support', abilities: ['State Shift'],
 		movepool: ['Crush Claw', 'Encore', 'Foul Play', 'Parting Shot', 'Shadow Ball', 'Taunt'],
 	},
+	// Drizzle brings its own rain, where Downpour doubles in power and lowers the foe's Speed,
+	// so it's a special attacker built around Downpour (its only Water attack, so always picked)
+	kachinyo: {
+		role: 'Setup Sweeper', abilities: ['Drizzle'],
+		movepool: ['Aura Sphere', 'Downpour', 'Ice Beam', 'Nasty Plot', 'Psychic'],
+	},
 };
 /**
  * Pokemon whose stats sit too close together to pick an attacking side from, where the

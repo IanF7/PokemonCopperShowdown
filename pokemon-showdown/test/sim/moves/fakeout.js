@@ -20,16 +20,17 @@ describe('Fake Out', () => {
 		assert.equal(battle.p1.active[0].hp, battle.p1.active[0].maxhp);
 	});
 
-	it('should not flinch on the second turn out', () => {
+	// Pokemon Copper (Champions): Fake Out can't be selected after the user's first turn out
+	it('should not be selectable after the first turn out', () => {
 		battle = common.createBattle([[
-			{ species: 'Chansey', ability: 'naturalcure', moves: ['fakeout'] },
+			{ species: 'Chansey', ability: 'naturalcure', moves: ['fakeout', 'pound'] },
 		], [
 			{ species: 'Venusaur', ability: 'overgrow', moves: ['swift'] },
 		]]);
 		battle.makeChoices('move fakeout', 'move swift');
 		assert.equal(battle.p1.active[0].hp, battle.p1.active[0].maxhp);
-		battle.makeChoices('move fakeout', 'move swift');
-		assert.notEqual(battle.p1.active[0].hp, battle.p1.active[0].maxhp);
+		assert(battle.p1.activeRequest.active[0].moves[0].disabled);
+		assert.throws(() => battle.makeChoices('move fakeout', 'move swift'));
 	});
 
 	it('should flinch after switching out and back in to refresh the move', () => {
@@ -46,16 +47,17 @@ describe('Fake Out', () => {
 		assert.equal(battle.p1.active[0].hp, battle.p1.active[0].maxhp);
 	});
 
-	it('should not flinch if the user has already used a Dancer move first', () => {
+	// Pokemon Copper (Champions): using a Dancer move counts as the user's first turn, so
+	// Fake Out can no longer be selected afterwards
+	it('should not be selectable if the user has already used a Dancer move first', () => {
 		battle = common.createBattle([[
 			{ species: 'Chansey', ability: 'naturalcure', moves: ['fakeout'] },
-			{ species: 'Oricorio', ability: 'dancer', moves: ['fakeout'] },
+			{ species: 'Oricorio', ability: 'dancer', moves: ['fakeout', 'pound'] },
 		], [
 			{ species: 'Venusaur', ability: 'overgrow', moves: ['swift', 'quiverdance'] },
 		]]);
 		battle.makeChoices('switch 2', 'move quiverdance');
-		battle.makeChoices('move fakeout', 'move swift');
-		assert.notEqual(battle.p1.active[0].hp, battle.p1.active[0].maxhp);
+		assert.throws(() => battle.makeChoices('move fakeout', 'move swift'));
 	});
 
 	it('should not flinch if the target had prepared to Focus Punch', () => {

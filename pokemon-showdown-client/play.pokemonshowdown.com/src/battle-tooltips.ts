@@ -2337,9 +2337,10 @@ export class BattleTooltips {
 			}
 		}
 		if (
-			move.id === 'watershuriken' && pokemon.getSpeciesForme() === 'Greninja-Ash' && pokemon.ability === 'Battle Bond'
+			move.id === 'watershuriken' && pokemon.getSpeciesForme() === 'Greninja-Ash' &&
+			pokemon.ability === 'Battle Bond (Ash-Greninja)'
 		) {
-			value.set(20, 'Battle Bond');
+			value.set(20, 'Battle Bond (Ash-Greninja)');
 		}
 		// Moves that check opponent speed
 		if (move.id === 'electroball' && target) {

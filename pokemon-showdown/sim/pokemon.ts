@@ -811,6 +811,9 @@ export class Pokemon {
 			// falls through
 		case 'allAdjacentFoes':
 			targets.push(...this.adjacentFoes());
+			// Pokemon Copper / Champions: spread moves leave out a Tatsugiri inside Dondozo,
+			// so Dondozo takes full damage from them
+			targets = targets.filter(p => !p.volatiles['commanding']);
 			if (targets.length && !targets.includes(target)) {
 				this.battle.retargetLastMove(targets[targets.length - 1]);
 			}
@@ -825,6 +828,11 @@ export class Pokemon {
 				const possibleTarget = this.battle.getRandomTarget(this, move);
 				if (!possibleTarget) return { targets: [], pressureTargets: [] };
 				target = possibleTarget;
+			}
+			// Pokemon Copper / Champions: a foe's move aimed at a Tatsugiri inside Dondozo hits Dondozo
+			if (target.volatiles['commanding'] && !target.isAlly(this)) {
+				const dondozo = target.allies().find(p => p.volatiles['commanded']);
+				if (dondozo) target = dondozo;
 			}
 			if (this.battle.activePerHalf > 1 && !move.tracksTarget) {
 				const isCharging = move.flags['charge'] && !this.volatiles['twoturnmove'] &&
