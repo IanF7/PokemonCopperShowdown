@@ -631,7 +631,7 @@
 		"generated": true
 	},
 	"chupacarno": {
-		"level": 85,
+		"level": 86,
 		"sets": [
 			{
 				"role": "Setup Sweeper",
@@ -985,21 +985,22 @@
 		"generated": true
 	},
 	"alacruico": {
-		"level": 85,
+		"level": 86,
 		"sets": [
 			{
-				"role": "Wallbreaker",
+				"role": "Bulky Attacker",
 				"movepool": [
-					"Bug Buzz",
 					"Nasty Plot",
 					"Psychic",
+					"Rest",
 					"Sludge Bomb",
 					"Thunderbolt",
 					"Toxic",
+					"Toxic Spikes",
 					"U-turn"
 				],
 				"abilities": [
-					"Long Reach",
+					"Opportunist",
 					"Poison Point"
 				],
 				"teraTypes": [
@@ -16543,12 +16544,13 @@
 		"level": 85,
 		"sets": [
 			{
-				"role": "Bulky Support",
+				"role": "Wallbreaker",
 				"movepool": [
+					"Close Combat",
 					"Double-Edge",
-					"Rest",
-					"Taunt",
-					"Toxic",
+					"Earthquake",
+					"Pain Split",
+					"Swords Dance",
 					"Vengeance",
 					"Will-O-Wisp"
 				],

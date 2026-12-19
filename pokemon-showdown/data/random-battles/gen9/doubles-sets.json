@@ -682,7 +682,7 @@
 		"generated": true
 	},
 	"chupacarno": {
-		"level": 85,
+		"level": 86,
 		"sets": [
 			{
 				"role": "Offensive Protect",
@@ -1062,23 +1062,23 @@
 		"generated": true
 	},
 	"alacruico": {
-		"level": 85,
+		"level": 86,
 		"sets": [
 			{
 				"role": "Offensive Protect",
 				"movepool": [
-					"Bug Buzz",
 					"Nasty Plot",
 					"Protect",
 					"Psychic",
+					"Rest",
 					"Sludge Bomb",
 					"Snarl",
 					"Thunderbolt",
-					"Toxic",
+					"Toxic Spikes",
 					"U-turn"
 				],
 				"abilities": [
-					"Long Reach",
+					"Opportunist",
 					"Poison Point"
 				],
 				"teraTypes": [
@@ -1423,7 +1423,7 @@
 		"level": 85,
 		"sets": [
 			{
-				"role": "Bulky Protect",
+				"role": "Offensive Protect",
 				"movepool": [
 					"Earthquake",
 					"First Impression",
@@ -15691,13 +15691,14 @@
 		"level": 85,
 		"sets": [
 			{
-				"role": "Bulky Protect",
+				"role": "Offensive Protect",
 				"movepool": [
+					"Close Combat",
 					"Double-Edge",
+					"Earthquake",
+					"Pain Split",
 					"Protect",
-					"Rest",
-					"Taunt",
-					"Toxic",
+					"Swords Dance",
 					"Vengeance",
 					"Will-O-Wisp"
 				],
